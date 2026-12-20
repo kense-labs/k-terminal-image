@@ -1,6 +1,6 @@
 # k-terminal-image
 
-K1257 · 终端图片协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1257 · 终端图片协议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 终端图形协议（Kitty/Sixel）分块传输规划器，按像素宽高与单块载荷上限计算分片总数与末块字节数。
 
@@ -11,7 +11,7 @@ K1257 · 终端图片协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import terminal_image;`：
 
 ```sh
-k add kense-labs/k-terminal-image --version "^0.1.0"
+k add kense-labs/k-terminal-image --version "^0.1.1"
 k lock
 k audit
 ```
