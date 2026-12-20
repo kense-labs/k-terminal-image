@@ -1,7 +1,7 @@
 namespace terminal_image;
 
 import std;
-import .internal.core;
+import .internal.terminal_image_core;
 
 struct ImagePlan {
     ok:          bool = false,
@@ -27,7 +27,7 @@ fn encode_image(w: i64, h: i64, bpp: i64, chunk_limit: i64) -> ImagePlan {
         return ImagePlan { ok: false, rc: 2, .. };
     }
     let total_bytes = w * h * bpp;
-    let chunks = core::ceil_div(total_bytes, chunk_limit);
+    let chunks = terminal_image_core::ceil_div(total_bytes, chunk_limit);
     let rem = total_bytes % chunk_limit;
     let last = if rem == 0 { chunk_limit } else { rem };
     return ImagePlan { ok: true, rc: 0, total_bytes: total_bytes, chunks: chunks, last_chunk: last };
