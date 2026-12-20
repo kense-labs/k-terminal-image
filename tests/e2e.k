@@ -1,0 +1,15 @@
+import std;
+import terminal_image from "..";
+
+fn main() {
+    let r = terminal_image::encode_image(4, 3, 4, 20);
+    assert(r.ok && r.total_bytes == 48 && r.chunks == 3 && r.last_chunk == 8);
+
+    let bad = terminal_image::encode_image(4, 3, 2, 20);
+    assert(!bad.ok && bad.rc == 2);
+    assert(terminal_image::image_diagnostic(bad.rc) == "unsupported_pixel_format");
+
+    let exact = terminal_image::encode_image(5, 2, 3, 15);
+    assert(exact.ok && exact.chunks == 2 && exact.last_chunk == 15);
+    print("E2E OK");
+}

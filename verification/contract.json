@@ -1,0 +1,8 @@
+{
+  "scope": "终端图形协议（Kitty/Sixel）分块传输规划器，按像素宽高与单块载荷上限计算分片总数与末块字节数。",
+  "domain": "像素宽高、每像素字节数与分片载荷上限共 48 组图像分块验证。",
+  "mutant": [
+    "    let chunks = core::ceil_div(total_bytes, chunk_limit);",
+    "    let chunks = total_bytes / chunk_limit;"
+  ]
+}
