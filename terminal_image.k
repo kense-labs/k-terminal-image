@@ -11,7 +11,7 @@ struct ImagePlan {
     last_chunk:  i64  = 0,
 }
 
-fn image_diagnostic(rc: i64) -> const u8[:] {
+inline fn image_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_image_geometry"; }
     if rc == 2 { return "unsupported_pixel_format"; }
@@ -19,7 +19,7 @@ fn image_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // bpp: 3=RGB, 4=RGBA
-fn encode_image(w: i64, h: i64, bpp: i64, chunk_limit: i64) -> ImagePlan {
+inline fn encode_image(w: i64, h: i64, bpp: i64, chunk_limit: i64) -> ImagePlan {
     if w <= 0 || h <= 0 || chunk_limit <= 0 {
         return ImagePlan { ok: false, rc: 1, .. };
     }
